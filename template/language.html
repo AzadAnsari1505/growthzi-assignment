@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Translate Text</title>
+</head>
+<body>
+    <h2>Text Translator</h2>
+
+    <label for="text">Enter text:</label><br>
+    <textarea id="text" rows="2" cols="40"></textarea><br><br>
+
+    <label for="target">Target Language (e.g. ar, bn):</label><br>
+    <input type="text" id="target"><br><br>
+
+    <button onclick="translateText()">Translate</button>
+
+    <h3>Translated Text:</h3>
+    <p id="result"></p>
+
+    <script>
+        async function translateText() {
+            const text = document.getElementById("text").value;
+            const targetLang = document.getElementById("target").value;
+
+            const response = await fetch("http://127.0.0.1:5000/translate", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    q: text,
+                    target: targetLang
+                })
+            });
+
+            const data = await response.json();
+            document.getElementById("result").innerText = data.translated_text;
+        }
+    
+    </script>
+</body>
+</html>

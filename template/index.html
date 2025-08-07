@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Currency Price Checker</title>
+</head>
+<body>
+  <h2>Check Product Price in Your Country</h2>
+  <label>Enter Country Code (e.g. IN, US, JP):</label>
+  <input type="text" id="countryInput">
+  <button onclick="getPrice()">Get Price</button>
+
+  <h3>Result:</h3>
+  <pre id="result"></pre>
+
+  <script>
+function getPrice() {
+
+  const country = document.getElementById('countryInput').value;
+
+  fetch(`http://localhost:5000/getValue?country=${country}`)
+
+    .then(response => response.json())
+
+    .then(data => {
+      document.getElementById('result').textContent = JSON.stringify(data);
+    })
+}
+  </script>
+</body>
+</html>

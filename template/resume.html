@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Resume Upload</title>
+</head>
+<body>
+  <h2>Upload Resume</h2>
+  <input type="file" id="resume">
+  <button onclick="uploadResume()">Upload</button>
+  <pre id="result"></pre>
+
+  <script>
+    function uploadResume() {
+      const fileInput = document.getElementById('resume');
+      const file = fileInput.files[0];
+      const formData = new FormData();
+      formData.append('file', file);
+
+      fetch('http://127.0.0.1:5000/uploadResume', {
+        method: 'POST',
+        body: formData
+      })
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('result').textContent = JSON.stringify(data, null, 2);
+      })
+
+    }
+  </script>
+</body>
+</html>
